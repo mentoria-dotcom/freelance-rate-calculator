@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelance Hourly Rate Calculator — Find Your Real Pricing</title>
+  <meta name="description" content="Calculate your minimum freelance hourly rate, day rate, and required gross revenue based on your income goal, business expenses, taxes, and billable hours.">
+  <link rel="canonical" href="https://mentoria-dotcom.github.io/freelance-rate-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freelance Hourly Rate Calculator — Find Your Real Pricing">
+  <meta property="og:description" content="Calculate your minimum hourly rate, day rate, and project pricing in seconds.">
+  <meta property="og:url" content="https://mentoria-dotcom.github.io/freelance-rate-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RateCalc — Freelance Hourly Rate Calculator",
+    "url": "https://mentoria-dotcom.github.io/freelance-rate-calculator/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 font-black flex items-center justify-center text-sm">
+          /h
+        </div>
+        <div>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white">RateCalc</span>
+          <span class="ml-1.5 text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Free Tool</span>
+        </div>
+      </div>
+
+      <select id="currencySelect" aria-label="Currency" class="bg-slate-800 border border-slate-700 text-xs font-semibold rounded-lg px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-sky-500">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="CAD">CAD ($)</option>
+        <option value="AUD">AUD ($)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2.5">
+        What should you charge <span class="text-sky-400">per hour</span>?
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400">
+        Factor in taxes, business overhead, time off, and realistic billable hours so you never underprice your work.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Inputs -->
+      <section class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-xl">
+        <h2 class="font-bold text-slate-200 text-xs uppercase tracking-wider border-b border-slate-800 pb-3">Your Financial &amp; Time Targets</h2>
+
+        <div>
+          <div class="flex justify-between text-sm mb-1.5">
+            <label for="targetNet" class="font-semibold text-slate-300">Target Annual Take-Home Income</label>
+            <span class="text-xs text-slate-400">After taxes &amp; expenses</span>
+          </div>
+          <input type="number" id="targetNet" value="60000" min="0" step="1000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-sky-400 focus:outline-none focus:border-sky-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="annualExpenses" class="block text-sm font-semibold text-slate-300 mb-1.5">Annual Business Expenses</label>
+            <input type="number" id="annualExpenses" value="4800" min="0" step="100" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 focus:outline-none focus:border-sky-500">
+            <p class="text-[11px] text-slate-500 mt-1">Software, gear, insurance, coworking</p>
+          </div>
+
+          <div>
+            <label for="taxRate" class="block text-sm font-semibold text-slate-300 mb-1.5">Effective Tax Rate (%)</label>
+            <input type="number" id="taxRate" value="25" min="0" max="75" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-amber-400 focus:outline-none focus:border-sky-500">
+            <p class="text-[11px] text-slate-500 mt-1">Income + self-employment tax</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
+          <div>
+            <label for="weeksOff" class="block text-sm font-semibold text-slate-300 mb-1.5">Weeks Off per Year</label>
+            <input type="number" id="weeksOff" value="4" min="0" max="51" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 focus:outline-none focus:border-sky-500">
+            <p class="text-[11px] text-slate-500 mt-1">Vacation, holidays, sick days</p>
+          </div>
+
+          <div>
+            <label for="billableHours" class="block text-sm font-semibold text-slate-300 mb-1.5">Billable Hours / Week</label>
+            <input type="number" id="billableHours" value="25" min="1" max="80" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-200 focus:outline-none focus:border-sky-500">
+            <p class="text-[11px] text-slate-500 mt-1">Exclude admin, sales &amp; marketing</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <aside class="lg:col-span-5 space-y-4">
+        <div class="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-sky-500/40 rounded-2xl p-6 shadow-2xl space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Minimum Hourly Rate</span>
+            <div class="flex items-baseline gap-2">
+              <span id="outHourly" class="text-4xl sm:text-5xl font-black text-emerald-400 tracking-tight">$0.00</span>
+              <span class="text-sm font-semibold text-slate-400">/ hour</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl space-y-2 text-xs">
+            <div class="flex justify-between text-slate-300">
+              <span>Day Rate (6h billable):</span>
+              <strong id="outDay6" class="text-white font-bold">$0</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Full Day Rate (8h):</span>
+              <strong id="outDay8" class="text-white font-bold">$0</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>20-Hour Project Quote:</span>
+              <strong id="outProj20" class="text-sky-400 font-bold">$0</strong>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-slate-800 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Working weeks / year:</span>
+              <span id="outWorkWeeks" class="text-slate-200 font-semibold">48 weeks</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Total billable hours / year:</span>
+              <span id="outTotalHours" class="text-slate-200 font-semibold">1,200 hrs</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Required gross annual revenue:</span>
+              <strong id="outGrossRevenue" class="text-amber-400 font-bold">$0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Companion Cross-Link to InvoiceSheet -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Next Step</span>
+          <h3 class="text-xs font-bold text-white">Ready to bill your client at this rate?</h3>
+          <p class="text-[11px] text-slate-400">Generate a clean, instant PDF invoice in your browser with zero sign-up.</p>
+          <a href="https://mentoria-dotcom.github.io/free-invoice-generator/" class="inline-block text-xs font-bold text-emerald-400 hover:text-emerald-300 pt-1">
+            Open InvoiceSheet PDF Generator &rarr;
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-900 bg-slate-950 py-5 text-center text-xs text-slate-500">
+    RateCalc • Free Freelance Pricing Tool • Client-side calculation only.
+  </footer>
+
+  <script>
+    const SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: '$', AUD: '$' };
+
+    function fmt(val, decimals = 0) {
+      const sym = SYMBOLS[document.getElementById('currencySelect').value] || '$';
+      const num = Number.isFinite(val) ? val : 0;
+      return sym + num.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function calculate() {
+      const targetNet = Math.max(0, parseFloat(document.getElementById('targetNet').value) || 0);
+      const expenses = Math.max(0, parseFloat(document.getElementById('annualExpenses').value) || 0);
+      const taxRate = Math.min(75, Math.max(0, parseFloat(document.getElementById('taxRate').value) || 0));
+      const weeksOff = Math.min(51, Math.max(0, parseFloat(document.getElementById('weeksOff').value) || 0));
+      const billablePerWeek = Math.max(1, parseFloat(document.getElementById('billableHours').value) || 1);
+
+      const workWeeks = Math.max(1, 52 - weeksOff);
+      const totalBillableHours = workWeeks * billablePerWeek;
+
+      // Required gross so that Gross*(1 - taxRate/100) - expenses >= targetNet -> Gross = (targetNet + expenses) / (1 - taxRate/100)
+      const requiredGross = (targetNet + expenses) / (1 - taxRate / 100);
+      const hourlyRate = requiredGross / totalBillableHours;
+
+      document.getElementById('outHourly').innerText = fmt(hourlyRate, 2);
+      document.getElementById('outDay6').innerText = fmt(hourlyRate * 6, 0);
+      document.getElementById('outDay8').innerText = fmt(hourlyRate * 8, 0);
+      document.getElementById('outProj20').innerText = fmt(hourlyRate * 20, 0);
+      document.getElementById('outWorkWeeks').innerText = `${workWeeks} weeks`;
+      document.getElementById('outTotalHours').innerText = `${totalBillableHours.toLocaleString('en-US')} hrs`;
+      document.getElementById('outGrossRevenue').innerText = fmt(requiredGross, 0);
+    }
+
+    ['currencySelect', 'targetNet', 'annualExpenses', 'taxRate', 'weeksOff', 'billableHours'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
